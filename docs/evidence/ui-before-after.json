@@ -32,10 +32,10 @@
     "collatz27": {
       "nodesShown": "112",
       "edges": 226,
-      "crossingPairs": 8,
-      "docHeight": 1349,
-      "graphClientH": 520,
-      "graphScrollH": 2302
+      "crossingPairs": 1,
+      "docHeight": 1447,
+      "graphClientH": 648,
+      "graphScrollH": 4004
     },
     "collatz15": {
       "edges": 38,
@@ -45,12 +45,12 @@
       "mainWidth": 1844,
       "graphClientW": 1463,
       "sideMargin": 38,
-      "svgW": 1240,
+      "svgW": 800,
       "usedPct": 96
     },
     "w700": {
-      "graphClientW": 607,
-      "graphScrollW": 607,
+      "graphClientW": 629,
+      "graphScrollW": 629,
       "pageHScroll": false,
       "hOverflow": false
     },

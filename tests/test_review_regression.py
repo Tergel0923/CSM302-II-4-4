@@ -61,7 +61,7 @@ class ReviewRegression(unittest.TestCase):
 
     def test_ui_contains_review_fixes(self):   # static guards for reviewer items 3, 4, 5
         self.assertIn('id="colorControls"', self.page); self.assertIn('colorControls\').hidden=type!==\'colors\'', self.page)
-        self.assertIn('Ctrl+R', self.page); self.assertIn('Math.min(8,', self.page)
+        self.assertIn('Ctrl+R', self.page); self.assertNotIn('review-fixes-graph', self.page)
 
 
 if __name__ == '__main__':
