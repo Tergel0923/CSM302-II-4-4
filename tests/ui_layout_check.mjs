@@ -24,10 +24,10 @@ try {
   await page.fill('#start', '27'); await page.click('#generate'); await page.waitForTimeout(300);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), true, 'no page-level horizontal scroll at 700px');
   await page.setViewportSize({ width: 1920, height: 1080 }); await page.waitForTimeout(200); await page.fill('#start', '27'); await page.click('#generate'); await page.waitForTimeout(300);
-  const fill = await page.evaluate(() => document.querySelector('#graph svg').getAttribute('width') / document.getElementById('graph').clientWidth); assert(fill > 0.75, `graph fills ${fill} of panel at 1920`);
+  const off = await page.evaluate(() => { const r = document.getElementById('graph').getBoundingClientRect(), s = document.querySelector('#graph svg').getBoundingClientRect(); return [Math.round(s.left - r.left), Math.round(r.right - s.right)] }); assert(Math.abs(off[0] - off[1]) <= 24, `graph not centered at 1920px: ${off}`);
   const ctx2 = await browser.newContext(), p2 = await ctx2.newPage(); await p2.goto(URL); await p2.waitForSelector('#graph svg');   // item 4
   srv.kill(); await sleep(500); srv = start(); await up();
   await p2.fill('#r', '1'); await p2.fill('#g', '2'); await p2.fill('#b', '3'); await p2.click('#add'); await p2.waitForTimeout(400);
   assert.match(await p2.textContent('#message'), /Ctrl\+R/);
-  console.log(`PASS: Part II hides Part I controls; ${cp} crossing pairs (<=20) at 112 nodes; internal scroll; no h-scroll at 700px; graph fill ${(fill * 100) | 0}% at 1920px; 403 shows reload hint`);
+  console.log(`PASS: Part II hides Part I controls; ${cp} crossing pairs (<=20) at 112 nodes; internal scroll; no h-scroll at 700px; graph centered at 1920px (side margins ${off.join('/')} px); 403 shows reload hint`);
 } catch (e) { console.error('FAIL', e.message); process.exitCode = 1 } finally { await browser.close(); srv.kill() }

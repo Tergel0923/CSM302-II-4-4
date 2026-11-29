@@ -33,7 +33,7 @@ def footer(canvas,doc):
     canvas.setFillColor(BLUE);canvas.drawString(44,27,'2026-11-01  ·  Хэрэгжилт ба баталгаажуулалтын тэмдэглэл')
     canvas.drawRightString(w-44,27,str(doc.page))
 def render(source,target):
-    lines=source.read_text().splitlines();flow=[];i=0
+    lines=source.read_text(encoding='utf-8').splitlines();flow=[];i=0
     while i<len(lines):
         line=lines[i];i+=1
         if not line.strip():continue

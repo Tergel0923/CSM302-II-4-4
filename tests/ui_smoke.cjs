@@ -1,7 +1,8 @@
 // Lightweight DOM stand-in: checks behavior, not browser layout. Run: node tests/ui_smoke.cjs
 const fs=require('fs'),vm=require('vm'),assert=require('assert');
 class Element{constructor(){this.value='';this.children=[];this.style={};this.dataset={};this.textContent='';this.disabled=false;this.checked=false}setAttribute(k,v){this[k]=v}append(...nodes){this.children.push(...nodes)}replaceChildren(...nodes){this.children=nodes}click(){} }
-const source=fs.readFileSync(require('path').join(__dirname,'../src/ui/index.html'),'utf8');assert(source.includes('max-height:min(72vh,680px)'),'graph should have a taller scrollable viewport');assert(source.includes('flex-wrap:wrap'),'legend must wrap on narrow screens');\nconst elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id)};get('view').value='colors';
+const source=fs.readFileSync(require('path').join(__dirname,'../src/ui/index.html'),'utf8');assert(source.includes('max-height:min(72vh,680px)'),'graph should have a taller scrollable viewport');assert(source.includes('flex-wrap:wrap'),'legend must wrap on narrow screens');
+const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id)};get('view').value='colors';
 const rgb=new Element();rgb.dataset.rgb='10,20,30';const start=new Element();start.dataset.start='15';
 const snapshot={mode:'ДАДЛАГЫН ЗАГВАРЧЛАЛ',colors:{found:0,head:{next:1,prev:1},nodes:[{id:1,r:255,g:0,b:0,prev:0,next:0}]},collatz:{head:{next:1,prev:1},nodes:[{id:1,value:'1',next:0,prev:0}]}};
 let calls=0,interval;const context={document:{getElementById:get,createElement:()=>new Element(),createElementNS:()=>new Element(),querySelectorAll:q=>q==='[data-rgb]'?[rgb]:[start],hidden:false},fetch:async()=>{calls++;return {ok:true,json:async()=>snapshot}},setInterval:f=>interval=f,setTimeout,URL,Blob,Date,console};
