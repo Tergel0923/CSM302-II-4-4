@@ -66,7 +66,7 @@ sudo insmod src/kernel/collatz.ko start=27
 | docs/ | report/manual, review template, screenshots|
 | tools/build_docs.py | PDF-ийг эх Markdown-оос дахин гаргах |
 
-## Баг ба AI ашиглалт
+## Баг
 
 Баг II-4-4:
 - Э.Тэргэл: B210930801
@@ -76,8 +76,6 @@ sudo insmod src/kernel/collatz.ko start=27
 - О.Амина: B241910800
 - М.Наранбат: B242270801
   
-Код, UI, тест, баримт бичгийг ChatGPT/Codex-ийн тусламжтай боловсруулсан. Бие даалт 2-ын (шүүмжийн засвар, дахин туршилт, Final Report, Manual, Poster) ажлыг Claude (Anthropic)-ийн тусламжтай боловсруулж, баг хянан баталгаажуулсан.
-
 ## Эх сурвалж
 
 - Silberschatz, Galvin, Gagne. *Operating System Concepts*, 10th ed., 2018. Chapter 3, Programming Project 4, printed P-19–P-22.
