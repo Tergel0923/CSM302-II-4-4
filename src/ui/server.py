@@ -12,7 +12,7 @@ def serve(mode, port):
     backend = DemoBackend() if mode == 'demo' else KernelBackend()
     token = secrets.token_urlsafe(32)
     origin = f'http://127.0.0.1:{port}'
-    page = (Path(__file__).parent / 'index.html').read_text().replace('__TOKEN__', token)
+    page = (Path(__file__).parent / 'index.html').read_text(encoding='utf-8').replace('__TOKEN__', token)
 
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, content, mime='application/json'):
