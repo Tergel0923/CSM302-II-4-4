@@ -54,7 +54,7 @@ Collatz параметр солих:
 sudo rmmod collatz
 sudo insmod src/kernel/collatz.ko start=27
 ```
-Дараа нь UI-ийн Шинэчлэх товчийг дарна. Windows/ердийн WSL2 дээр `.ko` ачаалах нь native Ubuntu VM-тэй адил биш; kernel headers/module support шаардлагатай.
+Дараа нь UI-ийн Шинэчлэх товчийг дарна. Live горимд «Коллатц 1/15/27» товч зөвхөн эхлэх утгыг бөглөнө, дарааллыг солихгүй. UI одоо ачаалсан start-ийг харуулж, шинэ утгад хэрэгтэй командыг гаргана. Windows/ердийн WSL2 дээр `.ko` ачаалах нь native Ubuntu VM-тэй адил биш; kernel headers/module support шаардлагатай.
 
 ## Бүтэц
 
@@ -66,7 +66,7 @@ sudo insmod src/kernel/collatz.ko start=27
 | docs/ | report/manual, review template, screenshots|
 | tools/build_docs.py | PDF-ийг эх Markdown-оос дахин гаргах |
 
-## Баг ба AI ашиглалт
+## Баг
 
 Баг II-4-4:
 - Э.Тэргэл: B210930801
@@ -75,12 +75,13 @@ sudo insmod src/kernel/collatz.ko start=27
 - И.Зэлмэ: B231940158
 - О.Амина: B241910800
 - М.Наранбат: B242270801
-  
 
 ## Эх сурвалж
 
 - Silberschatz, Galvin, Gagne. *Operating System Concepts*, 10th ed., 2018. Chapter 3, Programming Project 4, printed P-19–P-22.
 - F.CSM302: BD1 Guide, Topic and Peer Review Allocation, Peer Review Guide (өгсөн PDF).
+
+Ашигласан хэрэгсэл: ChatGPT, Claude (код, тест, баримтжуулалтад тусалсан). Бүх үр дүнг баг өөрөө ажиллуулж шалгасан.
 
 Шүүмжлэх баг: **IV-2-7 — Fork-Join Sorting Application**.
 
@@ -98,7 +99,7 @@ make run          # make demo-той ижил
 
 ## Бие даалт 2: шүүмжийн дагуу сайжруулалт
 
-Албан ёсны peer review (4-2-11 → II-4-4)-ийн 5 шүүмжийг [Final Report](docs/II-4-4_Final_Report.pdf)-д хариулсан. Гол өөрчлөлт: Part II дээр Part I удирдлага нуух, 403 үед «Ctrl+R» санамж, граф ойлгомжтой байрлалтай (холбоосын огтлолцол цөөн), дэлгэцийн өргөнд зохицож төвд байрлах, скриншотуудыг одоогийн UI-аас дахин авсан.
+Peer review-ийн (4-2-11 → II-4-4) 5 шүүмжийг [Final Report](docs/II-4-4_Final_Report.pdf)-д хариулсан. Гол засвар: Part II дээр Part I удирдлага нуусан, 403 үед «Ctrl+R» санамж нэмсэн, граф цэвэр болж дэлгэцийн өргөнд зохицсон, screenshot-ыг шинээр авсан, Ubuntu дээр олдсон Collatz товчний алдааг зассан.
 
 | Part I: add + search | Part II: Collatz 27 (112 node) |
 |---|---|

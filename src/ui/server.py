@@ -3,12 +3,18 @@
 import argparse
 import json
 import secrets
+import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from backend import DemoBackend, KernelBackend
 
 
 def serve(mode, port):
+    for stream in (sys.stdout, sys.stderr):  # Windows-ийн cp1252 дээр Монгол текст хэвлэхэд унахаас сэргийлнэ
+        try:
+            stream.reconfigure(encoding='utf-8', errors='replace')
+        except (AttributeError, ValueError):
+            pass
     backend = DemoBackend() if mode == 'demo' else KernelBackend()
     token = secrets.token_urlsafe(32)
     origin = f'http://127.0.0.1:{port}'

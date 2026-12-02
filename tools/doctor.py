@@ -7,6 +7,11 @@ import platform
 import shutil
 import sys
 
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding='utf-8', errors='replace')
+    except (AttributeError, ValueError):
+        pass
 
 def inspect(live=False):
     checks = [('Python 3.10+', sys.version_info >= (3, 10), platform.python_version())]

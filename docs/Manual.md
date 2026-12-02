@@ -1,150 +1,132 @@
 # ГАРЫН АВЛАГА — Kernel Data Structures
 
-**ШИНЖЛЭХ УХААН ТЕХНОЛОГИЙН ИХ СУРГУУЛЬ**
-**МЭДЭЭЛЭЛ, ХОЛБООНЫ ТЕХНОЛОГИЙН СУРГУУЛЬ**
-
-ҮЙЛДЛИЙН СИСТЕМ (F.CSM302) · 2026–2027 оны хичээлийн жилийн намар
-
-**Баг:** II-4-4  
-**Сэдэв:** Kernel Data Structures  
-**Багш:** Г. Ганбат /F.CS10/  
-**Огноо:** 2026-11-23 (Бие даалт 2 · Final, `v2.0-final`)
-
-| Гишүүн | Оюутны код |
-| --- | --- |
-| --- | --- |
-| Э.Тэргэл | B210930801 |
-| Б.Булгантамир | B241940123 |
-| Т.Төгөлдөр | B242270050 |
-| И.Зэлмэ | B231940158 |
-| О.Амина | B241910800 |
-| М.Наранбат | B242270801 |
-
-**Repository:** [Tergel0923/CSM302-II-4-4](https://github.com/Tergel0923/CSM302-II-4-4)
-
-**PDF хувилбар:** [II_4_4_Manual.pdf](II_4_4_Manual.pdf)
-
-## Гарчиг
-
-- [1.1 Хэрэглэгчийн заавар](#11-хэрэглэгчийн-заавар)
-- [1.2 Operational заавар](#12-operational-заавар)
+**Баг:** II-4-4 · **Сэдэв:** Kernel Data Structures · **Багш:** Г. Ганбат /F.CS10/
+**Огноо:** 2026-11-23 · **Хувилбар:** `v2.0-final`
+**Repository:** https://github.com/Tergel0923/CSM302-II-4-4
 
 ## 1. Manual
 
-Хэрэглэгчийн ба ажиллуулах гарын авлага.
+### 1.1 Хэрэглэгчийн заавар
 
-## 1.1 Хэрэглэгчийн заавар
+#### 1.1.1 Програмын зорилго
 
-### 1.1.1 Програмын зорилго
+Програм нь Linux kernel-ийн linked list-ийг граф хэлбэрээр харуулна. Part I-д 4 RGB өнгөтэй, циклийн хоёр чиглэлтэй жагсаалт, Part II-д Collatz дараалал байна. Элемент нэмэх, устгах, хайх, reset хийхэд next/prev холбоос хэрхэн өөрчлөгдөхийг граф ба хүснэгтээс харна.
 
-Дөрвөн өнгийн kernel linked list болон параметртэй Collatz list-ийн бүтцийг харж, нэмэх, устгах, хайх, reset хийх туршилтыг гүйцэтгэнэ.
+#### 1.1.2 Дэмжих орчин
 
-### 1.1.2 Дэмжих орчин
+- Practice (demo) горим: Windows, Linux, macOS; Python 3.10+; Chrome, Brave эсвэл Firefox. Kernel шаардахгүй.
+- Live горим: Ubuntu 22.04 эсвэл 24.04 VM, kernel 5.6+, ажиллаж буй kernel-тэй яг таарах headers.
 
-| Горим | Орчин | Зориулалт |
-| --- | --- | --- |
-| Practice | Windows/Linux/macOS, Python 3.10+ | UI болон алгоритмтай танилцах |
-| Live kernel | Ubuntu VM, kernel 5.6+, headers | Assignment-ийн бодит kernel ажиллагаа |
+Practice горимд амжилттай ажилласан нь kernel module ажилласны нотолгоо биш. UI-ийн баруун дээд буланд горимын badge байнга харагдана.
 
-Practice дээрх амжилт нь kernel module ажилласны нотолгоо биш. UI-ийн дээд талд горим байнга харагдана.
+#### 1.1.3 Суулгах эсвэл нээх алхам
 
-### 1.1.3 Суулгах эсвэл нээх алхам
+Нэмэлт сан суулгахгүй. Repository-г татаад demo горимоор ажиллуулна.
 
-ZIP-ийг задлаад CSM302-II-4-4 хавтас дотор terminal нээнэ.
-```bash
+```
+git clone https://github.com/Tergel0923/CSM302-II-4-4.git
+cd CSM302-II-4-4
 python3 src/ui/server.py --mode demo
 ```
-Windows PowerShell дээр:
-```powershell
-py src/ui/server.py --mode demo
+
+Windows дээр `py src\ui\server.py --mode demo` (эсвэл `python`). Дараа нь browser дээр http://127.0.0.1:8765 хаягийг нээнэ. Зогсоохдоо terminal дээр Ctrl+C дарна. Порт завгүй бол `--port 8766` нэмнэ.
+
+#### 1.1.4 Оролт ба тохиргоо
+
+Зүүн талын «Туршилтын удирдлага» хэсэгт «Бүтэц»-ээс Part I эсвэл Part II-г сонгоно.
+
+- Part I: R, G, B (0–255 бүхэл тоо) ба устгах элементийн дугаар.
+- Part II: Коллатцын эхлэх утга (эерэг бүхэл тоо).
+- Part II сонгосон үед Part I-ийн товчнууд харагдахгүй, зөвхөн Collatz-ийн удирдлага харагдана.
+- «Жишээ туршилтууд»: Улаан, RGB 10,20,30, Цэнхэр ногоон, Коллатц 1 / 15 / 27. Эдгээр товч оролтыг бөглөнө, үйлдэл хийхгүй. Үйлдлийг Нэмэх, Хайх эсвэл Дадлагын дараалал үүсгэх товчоор хийнэ.
+- Граф дээрх элементийг дарахад түүний RGB ба дугаар оролтод орно.
+
+![Зураг 1. Part I: анхны 4 элемент (practice горим).](screenshots/final-1-part1-initial.png)
+
+#### 1.1.5 Ажиллуулах, зогсоох, reset хийх
+
+- Нэмэх, RGB утгаар хайх, Устгах, Дадлагын дараалал үүсгэх товчоор үйлдэл хийнэ.
+- «Анхны 4 элементийг сэргээх» нь reset хийж ID 1–4 болгоно. «Хоослох» нь жагсаалтыг хоосолж, HEAD өөрийгөө заана.
+- «Одоогийн төлөвийг шинэчлэх» нь шинэ snapshot уншина. «2 секунд тутам төлөв шинэчлэх»-ийг тэмдэглэвэл автоматаар уншина.
+- «JSON файл татах» нь одоогийн төлөв ба үйлдлийн түүхийг хадгална.
+- Зогсоохдоо terminal дээр Ctrl+C дарна. Энэ нь kernel module-ийг unload хийхгүй (1.2.4-ийг үз).
+
+#### 1.1.6 Дүрслэлийн тэмдэг, өнгө, төлөв
+
+- HEAD (дугаар 0): sentinel, өгөгдлийн элемент биш.
+- Ногоон сум: next холбоос. Цэнхэр сум: prev холбоос.
+- Шар хүрээ: RGB хайлтын эхний тохирсон элемент.
+- Өнгөт жижиг дөрвөлжин: элементийн RGB өнгө.
+- «Элемент №N»: logical ID. Энэ нь kernel-ийн хаяг биш, холбоосоос гаргасан дугаар.
+- Граф мөр бүрт хамгийн ихдээ 4 элемент байрлана, дараагийн мөр эсрэг чиглэлтэй (могой хэлбэр). Урт жагсаалт графын дотор гүйлгэгдэнэ. Нарийн дэлгэц дээр баганын тоо багасна.
+
+![Зураг 2. Part II: Collatz start=27, 112 элемент. Зөвхөн Collatz-ийн удирдлага харагдана.](screenshots/final-4-part2-collatz27.png)
+
+#### 1.1.7 Хоёроос доошгүй жишээ
+
+**Жишээ 1: нэмэх, хайх, устгах**
+
+1. «Анхны 4 элементийг сэргээх»: count=4, HEAD.next=1, HEAD.prev=4.
+2. R=10, G=20, B=30 оруулаад «Нэмэх»: count=5, шинэ ID=5.
+3. «RGB утгаар хайх»: олдсон дугаар 5, элемент шар хүрээтэй болно.
+4. Устгах дугаарт 5 оруулаад «Устгах»: count=4, 4-ийн next=0, HEAD.prev=4.
+5. Дахин хайвал «Тохирох RGB утга олдсонгүй». «Хоослох» дарвал HEAD-ийн хоёр холбоос 0 болно.
+
+![Зураг 3. Жишээ 1: RGB 10,20,30 нэмээд хайсан байдал.](screenshots/final-2-part1-add-search.png)
+
+**Жишээ 2: Collatz (start=15)**
+
+Demo горимд Part II сонгож, эхлэх утгад 15 бичээд «Дадлагын дараалал үүсгэх» дарна. 18 элемент гарч, эхний утга 15, сүүлийн утга 1 байна: 15, 46, 23, 70, 35, 106, 53, 160, 80, 40, 20, 10, 5, 16, 8, 4, 2, 1.
+
+Live горимд дарааллыг UI-аас биш, terminal-аас солино:
+
 ```
-Browser дээр http://127.0.0.1:8765 нээнэ. Local server-ийг Ctrl+C дарж зогсооно. Шинэчлэх page нь серверийн state-ийг хадгална; server restart нь practice state-ийг шинээр үүсгэнэ.
-
-### 1.1.4 Оролт ба тохиргоо
-
-Structure сонголтоос Part I Color list эсвэл Part II Collatz list сонгоно. Part I сонгосон үед RGB оруулах, Нэмэх, RGB утгаар хайх, ID-аар Устгах, Анхны 4 элементийг сэргээх, Хоослох удирдлага харагдана. Part II сонгосон үед эдгээр Part I удирдлага нууж, зөвхөн Коллатцын эхлэх утга болон Дадлагын дараалал үүсгэх удирдлага харагдана. Graph нь node-ийн logical ID, value, prev/next утгыг харуулна. Inspector хүснэгтээр холбоосыг давхар шалгана. Олон node-той граф мөр хооронд могой хэлбэрийн дарааллаар байрлаж, next/prev холбоосын огтлолцлыг багасгана. Баганын тоо (хамгийн ихдээ 4) графын өргөнд тохирч автоматаар өөрчлөгдөх бөгөөд граф төвд байрлана; урт жагсаалт графын доторх scroll-д гүйлгэгдэнэ. Серверийг дахин асаасны дараа нээлттэй байсан хуудас дээр үйлдэл хийвэл «Хүсэлт зөвшөөрөгдсөнгүй … Хуудсыг дахин ачаална уу (Ctrl+R)» гэсэн мэдээлэл гарна.
-
-### 1.1.5 Ажиллуулах, зогсоох, reset хийх
-
-UI-ийн серверийг терминал дээр `Ctrl+C` дарж зогсооно. Энэ нь kernel module-ийг unload хийхгүй. **Шинэчлэх (Refresh)** товч одоогийн төлөвийг уншина. **Анхны 4 элементийг сэргээх (Reset four)** товч анхны дөрвөн өнгийг сэргээнэ. Module-ийг буулгах командыг 1.2.4 хэсгээс харна.
-
-### 1.1.6 Дүрслэлийн тэмдэг, өнгө, төлөв
-
-| Тэмдэг / товч |Үүрэг |
-| --- | --- |
-| HEAD / 0 дугаар | Sentinel, өгөгдлийн node биш |
-| Ногоон сум | next холбоос |
-| Цэнхэр сум | prev холбоос |
-| Шар хүрээ | SEARCH-ийн эхний match |
-| Нэмэх | RGB 0–255 шинэ node нэмэх |
-| Устгах | Оруулсан ID-тай node устгах |
-| RGB утгаар хайх | Эхний тохирох RGB; байхгүй бол мэдээлэл |
-| Анхны 4 элементийг сэргээх | Анхны 4 өнгө, ID 1–4 |
-| Хоослох | List-ийг хоослох |
-| Шинэчлэх | /proc-оос шинэ snapshot унших |
-| JSON файл татах | Current state ба command history татах |
-
-Анхны 4 элементийг сэргээх нь анхны RGB (138,226,43), (255,0,0), (0,255,0), (0,0,255) үүсгэнэ. Эхний утга нь номын red/blue/green field-ийн жишээг RGB дараалалд хөрвүүлсэн утга юм.
-
-### 1.1.7 Хоёроос доошгүй жишээ
-
-#### Жишээ 1: add/search/delete
-
-1. Анхны 4 элементийг сэргээх дарна: count=4, HEAD.next=1, HEAD.prev=4.
-2. R=10, G=20, B=30 оруулж Нэмэх: count=5, шинэ ID=5.
-3. RGB утгаар хайх: match ID=5, node шар хүрээтэй.
-4. ID=5 оруулаад Устгах: count=4; 4.next=0 ба HEAD.prev=4.
-5. RGB утгаар хайх: Тохирох RGB утга олдсонгүй. CLEAR хийвэл HEAD-ийн хоёр холбоос 0 болно.
-
-#### Жишээ 2: Collatz sequence (start=15)
-
-Practice mode-д start=15 оруулаад Дадлагын дараалал үүсгэх дарна. Live mode-д дараах terminal команд ашиглана:
-```bash
 sudo rmmod collatz
 sudo insmod src/kernel/collatz.ko start=15
 ```
-Хэрэв өмнө нь модуль ачаалаагүй бол rmmod алхмыг алгасана. UI-д Part II сонгоод Шинэчлэх товч дарна. 18 node; эхний value=15, сүүлийн value=1 байна.
-Хүлээгдсэн дараалал: 15,46,23,70,35,106,53,160,80,40,20,10,5,16,8,4,2,1.
 
-#### Жишээ 3: параметр ба захын утга
+Дараа нь UI дээр «Одоогийн төлөвийг шинэчлэх» дарна. Хэрэв өмнө module ачаалаагүй бол `rmmod`-ыг алгасна.
 
-start=1 → 1 node. start=25 → 24 nodes. start=27 → 112 nodes. start=0 болон overflow болох ULL_MAX нь татгалзана. Хэрэв invalid live load хийсэн бол module ачаалагдахгүй; зөв start-аар дахин insmod хийнэ.
+![Зураг 4. Жишээ 2: Collatz start=15, 18 элемент.](screenshots/final-3-part2-collatz15.png)
 
-### 1.1.8 Түгээмэл алдаа ба шийдэл
+**Жишээ 3: захын утга**
 
-UI-ийн Монгол товчны нэршил нь src/ui/index.html-д байгаа нэршилтэй таарна. Тайлангийн screenshot авахдаа ижил Монгол интерфейсийг шинээр нээж, өмнөх англи шошготой зураг ашиглахгүй.
+start=1 бол 1 элемент, start=25 бол 24, start=27 бол 112 элемент гарна. start=0 болон 2^64−1 (ULL_MAX) татгалзагдана. Буруу start-тай live ачаалалт амжилтгүй болно, дараа нь зөв start-аар дахин `insmod` хийнэ.
 
-| Шинж | Шалтгаан / шийдэл |
-| --- | --- |
-| /lib/modules/.../build missing | Running kernel-тэй тохирох headers суулга |
-| Invalid module format | Өөр kernel-д build хийсэн; matching headers-тай rebuild |
-| Key was rejected | VM-ийн module signing/Secure Boot тохиргоог шалга |
-| Operation not permitted | sudo/CAP_SYS_MODULE эсвэл VM/container limitation |
-| /proc/kds_colors missing | colors.ko ачаалаагүй; insmod ба dmesg шалга |
-| Permission denied | Live server-ийг sudo-оор ажиллуул |
-| File exists on insmod | Модуль ачаалагдсан; эхлээд rmmod |
-| RGB error | Бүхэл 0–255; хоосон/бутархай утгагүй |
-| Node not found | Одоогийн inspector-оос ID шалга |
-| Багтаамж reached | 128 limit; delete/clear хий |
-| Address already in use | --port 8766; шинэ URL-ийг ашигла |
-| 403 / Хүсэлт зөвшөөрөгдсөнгүй | Сервер дахин ассан эсвэл token хүчингүй болсон бол хуудсыг дахин ачаална уу (Ctrl+R); сервер ажиллаж байгаа эсэхийг шалга |
+#### 1.1.8 Түгээмэл алдаа ба шийдэл
 
-## 1.2 Operational заавар
+- «Утга 0–255 завсарт байх ёстой»: R, G, B нь 0–255 бүхэл тоо байх ёстой. Хоосон, бутархай, тэмдэгт болохгүй.
+- «Ийм дугаартай элемент олдсонгүй»: Төлөвийн хүснэгтээс зөв дугаарыг шалгана.
+- «Жагсаалт 128 элементийн хязгаарт хүрсэн»: Устгах эсвэл «Хоослох» дарна.
+- «Хүсэлт зөвшөөрөгдсөнгүй» (403): сервер дахин асаасан бол хуучин хуудасны token хүчингүй болно. Хуудсыг дахин ачаална (Ctrl+R).
+- Live горимд «Коллатц 1/15/27» дарсан ч дараалал солигдохгүй: Энэ нь хэвийн. Live горимд дарааллыг module тодорхойлдог. UI «Ачаалсан дараалал: start=…» гэж харуулж, шинэ утгад хэрэгтэй `insmod` командыг гаргана. Командыг ажиллуулаад «Шинэчлэх» дарна.
+- «Address already in use»: `--port 8766` гэж өөр порт өгч, шинэ хаягийг нээнэ.
+- «Invalid Host» / 403: `localhost` биш `127.0.0.1` хаягаар нээнэ.
+- `/lib/modules/.../build` байхгүй: ажиллаж буй kernel-тэй таарах headers суулгана.
+- «Invalid module format»: өөр kernel дээр build хийсэн. Headers-тэй дахин build хийнэ.
+- «Key was rejected»: VM-ийн Secure Boot, module signing тохиргоог шалгана.
+- «Operation not permitted»: `sudo` ашиглаагүй эсвэл VM/container module ачаалахыг хориглосон.
+- `/proc/kds_colors` байхгүй: `colors.ko` ачаалаагүй. `insmod`, `dmesg`-ийг шалгана.
+- File exists (`insmod` үед): module ачаалагдсан байна, эхлээд `rmmod` хийнэ.
 
-### 1.2.1 Repository clone хийх
+![Зураг 5. Сервер дахин асаасны дараа гарсан 403 мэдээлэл.](screenshots/final-7-error-403-hint.png)
 
-Дэмжих зорилтот орчин: Ubuntu 22.04 LTS эсвэл 24.04 LTS VM. Native Windows дээр kernel module ажиллахгүй. WSL2-д тохирох kernel болон headers шаардлагатай тул VM ашиглаж болно.
+### 1.2 Operational заавар
 
-```bash
+#### 1.2.1 Repository clone хийх
+
+```
 git clone https://github.com/Tergel0923/CSM302-II-4-4.git
 cd CSM302-II-4-4
 ```
 
-### 1.2.2 OS, compiler/runtime, version
+Бодит kernel module зөвхөн Ubuntu 22.04/24.04 VM дээр ажиллана. Windows дээр kernel module ачаалагдахгүй. WSL2 дээр өөр kernel, headers хэрэгтэй тул VM ашиглах нь хялбар.
 
-GCC, Make, Python 3.10+ болон ажиллаж буй kernel-тэй яг тохирох headers шаардлагатай.
+#### 1.2.2 OS, compiler/runtime, version
 
-```bash
+GCC, Make, Python 3.10+ ба ажиллаж буй kernel-тэй яг таарах headers хэрэгтэй.
+
+```
 sudo apt update
 sudo apt install build-essential linux-headers-$(uname -r) python3 git
 uname -r
@@ -152,92 +134,110 @@ gcc --version
 python3 --version
 ```
 
-### 1.2.3 Dependency суулгах
+#### 1.2.3 Dependency суулгах
 
-UI нь Python стандарт сан ашиглана. PDF дахин үүсгэхэд `reportlab` суулгана.
+UI нь зөвхөн Python-ийн стандарт сан ашиглана. Нэмэлт зүйл:
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install reportlab
+- PDF дахин гаргахад `reportlab` (`pip install reportlab`).
+- Browser дээрх layout тестэд Node.js ба `playwright-core` (`npm i playwright-core`).
+
+#### 1.2.4 Build ба Run команд
+
 ```
-
-### 1.2.4 Build ба Run команд
-
-```bash
 make kernel
 sudo insmod src/kernel/colors.ko
 sudo insmod src/kernel/collatz.ko start=15
 sudo python3 src/ui/server.py --mode kernel
 ```
 
-Нээх хаяг: http://127.0.0.1:8765. Browser-ийг root эрхээр ажиллуулахгүй. Live server нь root-only `/proc` интерфейсэд хандахын тулд `sudo` ашиглана. Энэ нь тусгаарласан сургалтын VM-д зориулсан.
+Browser дээр http://127.0.0.1:8765 нээнэ. Browser-ийг root эрхээр ажиллуулахгүй. Server нь root-only `/proc` файлд хандахын тулд `sudo`-оор ажиллана. Энэ нь тусгаарласан сургалтын VM-д зориулсан.
 
-#### Терминалаас шалгах
+Terminal-аас шалгах:
 
-```bash
+```
 sudo cat /proc/kds_colors
 sudo cat /proc/kds_collatz
 printf 'ADD 10 20 30\n' | sudo tee /proc/kds_colors
 sudo dmesg | grep -E 'kds_colors|kds_collatz'
 ```
 
-#### Зогсоох / санах ойг чөлөөлөх
+Зогсоох: эхлээд UI-ийн серверийг Ctrl+C-ээр зогсооно. Дараа нь:
 
-Эхлээд UI-ийн серверийг `Ctrl+C` дарж зогсооно. Дараа нь:
-```bash
+```
 sudo rmmod collatz
 sudo rmmod colors
 sudo dmesg | grep -E 'kds_colors|kds_collatz'
 ```
-Log-д removed N nodes; list empty=1 гарна. /proc/kds_colors болон /proc/kds_collatz арилсан байна. Шинэ туршилт эхлэхдээ insmod командуудаа дахин ажиллуулна.
 
-### 1.2.5 Үндсэн тестийн өгөгдөл
+Log-д `removed N nodes; list empty=1` гарна, `/proc/kds_colors` ба `/proc/kds_collatz` арилна.
 
-```bash
+#### 1.2.5 Үндсэн тестийн өгөгдөл
+
+Үндсэн тестийн өгөгдөл (практик горим ба live горимд адил):
+
+| № | Үйлдэл | Хүлээгдсэн үр дүн |
+|---|---|---|
+| A1 | RESET | count=4, HEAD.next=1, HEAD.prev=4 |
+| A2 | ADD 10 20 30 | count=5, шинэ ID=5, HEAD.prev=5 |
+| A3 | SEARCH 10 20 30 | found=5 |
+| A4 | DELETE 5 | count=4, HEAD.prev=4, 4-ийн next=0 |
+| A5 | SEARCH 10 20 30 | found=0 |
+| A6 | CLEAR | HEAD.next=0, HEAD.prev=0 |
+| A7–A10 | Collatz start=1 / 15 / 25 / 27 | 1 / 18 / 24 / 112 элемент, сүүлийн утга 1 |
+
+Автомат тест:
+
+```
 make test
-```
-Python tests нь input validation, model invariant, Collatz, HTTP token/origin/host шалгалтуудыг гүйцэтгэнэ. C test нь module-ийн shared arithmetic header-ийг GCC + ASan/UBSan-тай compile хийж шалгана. LeakSanitizer нь container/ptrace орчинд ажиллахгүй бол зөвхөн тэр орчинд ASAN_OPTIONS=detect_leaks=0 make test ажиллуулна. Одоо 27 Python тест (шүүмжлэгчийн A1–A10 хүснэгт, захын утга, 403 тохиолдлыг дахин ажиллуулдаг `tests/test_review_regression.py` орно) ба C тест ажиллана.
-
-UI-ийн логик (Node.js шаардлагатай):
-```bash
 make test-ui
-```
-Бодит browser дээрх layout шалгалт (Part II дээр Part I удирдлага нуугдах, 112 node-ийн холбоосын огтлолцол, 700 px өргөнд хөндлөн scroll үгүй, 1920 px дээр граф төвд байрлах, 403 санамж):
-```bash
-npm i playwright-core
 CHROME_PATH=/usr/bin/chromium make test-browser
 ```
 
-### 1.2.6 Нэмэлт boundary/error test
+- `make test`: 27 Python тест (оролтын шалгалт, модель, Collatz, HTTP token/origin, шүүмжлэгчийн A1–A10) ба C тест (shared arithmetic header-ийг GCC + ASan/UBSan-аар шалгана). LeakSanitizer ажиллахгүй container-д `ASAN_OPTIONS=detect_leaks=0 make test` ажиллуулна.
+- `make test-ui`: Node.js хэрэгтэй. UI-ийн логикийг шалгана (удирдлага солигдох, preset, 403 санамж, live горимын Collatz товч).
+- `make test-browser`: бодит Chromium дээр layout шалгана (`npm i playwright-core` хийсэн байх).
 
-Өмнө ачаалсан colors/collatz байхгүй үед:
-```bash
+Windows дээр `make` байхгүй бол: `python -m unittest discover -s tests -p "test_*.py"`.
+
+#### 1.2.6 Нэмэлт boundary/error test
+
+- Буруу RGB: -1, 256, текст, хоосон, 1.5. Хариу нь HTTP 400, жагсаалт өөрчлөгдөхгүй.
+- 129 дэх элемент нэмэх: HTTP 400.
+- Collatz start=0 ба 2^64−1: татгалзана.
+- Буруу token эсвэл Origin-гүй хүсэлт: HTTP 403.
+- Бодит kernel дээр (module ачаалаагүй үед):
+
+```
 make kernel
-mkdir -p docs/evidence
 sudo python3 tests/kernel_acceptance.py | tee docs/evidence/kernel-acceptance.txt
 ```
-Script нь одоо ачаалагдсан модуль байвал state-ийг дарж устгахгүйгээр зогсоно. Өөрөө ачаалсан module-уудаа finally хэсэгт unload хийнэ. Тестийн төгсгөлд ALL KERNEL ACCEPTANCE CHECKS PASSED гарах ёстой. Алдаа гарвал log-ийг хадгалж, тухайн алхмыг зассаны дараа дахин шалгана.
 
-### 1.2.7 Хүлээгдсэн үр дүн
+Төгсгөлд `ALL KERNEL ACCEPTANCE CHECKS PASSED` гарах ёстой. Script нь өмнө ачаалсан module байвал state-ийг устгахгүй зогсоно.
 
-- Live mode badge + анхны дөрвөн өнгө.
-- ADD/SEARCH дараах ID 5 ба холбоосууд.
-- CLEAR дараах HEAD self-links.
-- Collatz start=15, node count 18 ба inspector.
-- dmesg-ийн load traversal ба unload cleanup.
-- uname -a, GCC/Python version, make kernel output.
-Live нотолгоог нэг командаар цуглуулж болно (Ubuntu VM, repository root):
-```bash
-make evidence    # = bash tools/collect_kernel_evidence.sh -> docs/evidence/live/
+#### 1.2.7 Хүлээгдсэн үр дүн
+
+Live горимд шалгах зүйлс:
+
+- UI-ийн badge «БОДИТ LINUX ЦӨМ» гэж харагдана, анхны 4 өнгө гарна.
+- ADD, SEARCH дараа ID 5 ба холбоосууд зөв байна.
+- CLEAR дараа HEAD өөрийгөө заана.
+- Collatz start=15 үед 18 элемент, inspector-т сүүлийн утга 1.
+- `dmesg`-д load үеийн traversal ба unload үеийн cleanup гарна.
+
+Нотолгоог нэг командаар цуглуулж болно (Ubuntu VM, repository root):
+
 ```
-Live туршилтын нотолгоог `docs/evidence/` дотор хадгалж, [Report.md](Report.md)-д тайлбартай нэмнэ. Одоогийн practice зургууд [screenshots/](screenshots/) хавтаст байна. Practice screenshot-ийг live гэж нэрлэхгүй.
+make evidence
+```
 
-### 1.2.8 Known issues
+Энэ нь build, insmod, `/proc`, dmesg, rmmod, acceptance тестийг хийж `docs/evidence/live/` хавтаст хадгална. Practice горимын screenshot-ыг live гэж нэрлэхгүй.
 
-Ubuntu 6.8.0-138-generic headers дээр хоёр module compile/link амжилттай (W=1). **Бодит kernel load/unload (insmod/rmmod), live screenshot болон dmesg нотолгоо одоогоор цуглуулаагүй** (peer review-ийн Major #1); Ubuntu VM дээр `make evidence` болон UI checklist-ийг заавал ажиллуулна. Browser дээрх layout шалгалтыг headless Chromium-оор practice горимд хийж баталгаажуулсан (`docs/evidence/final-tests.txt`).
-Module reload нь state-ийг шинээр үүсгэнэ. Persistent database байхгүй. Том sequence дээр graph scroll урт болно. Simultaneous browser/terminal өөрчлөлтөд Шинэчлэх шаардлагатай. Local server-ийг internet-д expose хийхээр зохиогоогүй.
+#### 1.2.8 Known issues
 
-#### Үйлдлийн түүхийн хязгаар
-
-History нь зөвхөн тухайн browser tab-ийн амжилттай командуудыг бүртгэнэ. Өөр terminal эсвэл өөр tab-ийн үйлдлүүдийг автоматаар poll хийхгүй; Шинэчлэх хийж одоогийн төлөвийг уншина. Page reload хийвэл browser history арилна; Export-оор өмнө нь хадгална.
+- Бодит kernel дээр load/unload (insmod/rmmod), dmesg, live screenshot-ийн нотолгоо repository-д хараахан оруулаагүй. Ubuntu VM дээр `make evidence` ажиллуулна.
+- Ubuntu 6.8.0-138 headers дээр хоёр module compile/link хийгдсэн (W=1).
+- Module дахин ачаалахад state шинээр үүснэ. Persistent database байхгүй.
+- Өөр terminal эсвэл өөр tab-аас өөрчилсөн бол «Шинэчлэх» дарж төлөвийг уншина.
+- Үйлдлийн түүх зөвхөн тухайн tab-ийн амжилттай командыг хадгална. Page reload хийвэл арилна, тиймээс өмнө нь JSON-оор татна.
+- Layout-ийг headless Chromium (Linux) дээр шалгасан. Windows дээр Brave-ээр гараар нээж үзсэн.
+- Local server-ийг internet-д нээхээр зохиогоогүй.
