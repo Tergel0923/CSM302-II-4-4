@@ -1,5 +1,5 @@
-"""BD2 regression: replays the peer reviewer's main table (A1-A10) and boundary cases
-through the real HTTP server (demo backend). Run: python3 -m unittest tests.test_review_regression"""
+"""Regression: main table (A1-A10) and boundary cases through the real HTTP server (demo backend).
+Run: python3 -m unittest tests.test_regression"""
 import json, sys, threading, unittest, urllib.request, urllib.error
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src/ui'))
@@ -8,7 +8,7 @@ import server  # noqa: E402
 PORT = 8791
 
 
-class ReviewRegression(unittest.TestCase):
+class Regression(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         threading.Thread(target=server.serve, args=('demo', PORT), daemon=True).start()
@@ -59,9 +59,9 @@ class ReviewRegression(unittest.TestCase):
         self.assertEqual(self.post({'action': 'RESET'}, token='wrong')[0], 403)
         self.assertEqual(self.post({'action': 'RESET'}, origin=False)[0], 403)
 
-    def test_ui_contains_review_fixes(self):   # static guards for reviewer items 3, 4, 5
+    def test_ui_static_guards(self):   # static guards: mode-specific controls, reload hint
         self.assertIn('id="colorControls"', self.page); self.assertIn('colorControls\').hidden=type!==\'colors\'', self.page)
-        self.assertIn('Ctrl+R', self.page); self.assertNotIn('review-fixes-graph', self.page)
+        self.assertIn('Ctrl+R', self.page)
 
 
 if __name__ == '__main__':

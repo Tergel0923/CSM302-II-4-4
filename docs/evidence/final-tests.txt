@@ -1,11 +1,4 @@
-# BD2 final regression run — 2026-12-02T07:21:21+00:00
-# base: main b440570 + bd2-fix changes
-Linux 6.18.44-fc-v1098 x86_64
-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
-Python 3.12.3
-v22.23.5
-
-## make test (ASAN_OPTIONS=detect_leaks=0: LeakSanitizer blocked in this container)
+# 2026-12-05 make test, make test-ui
 python3 -m unittest discover -s tests -v
 test_add_search_delete (test_backend.BackendTests.test_add_search_delete) ... ok
 test_bad_rgb (test_backend.BackendTests.test_bad_rgb) ... ok
@@ -31,32 +24,167 @@ test_state (test_http.HTTPTests.test_state) ... ok
 test_unknown_route (test_http.HTTPTests.test_unknown_route) ... ok
 ДАДЛАГЫН ЗАГВАРЧЛАЛ — цөмийн бодит туршилтын нотолгоо биш
 http://127.0.0.1:8791 хаягийг нээнэ үү (зогсоох: Ctrl+C)
-test_403_cases (test_review_regression.ReviewRegression.test_403_cases) ... 127.0.0.1 - - [02/Dec/2026 07:21:22] "POST /api/command HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "GET / HTTP/1.1" 200 -
+test_403_cases (test_regression.Regression.test_403_cases) ... 127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 403 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 403 -
 ok
-test_A1_to_A6_colors (test_review_regression.ReviewRegression.test_A1_to_A6_colors) ... 127.0.0.1 - - [02/Dec/2026 07:21:22] "POST /api/command HTTP/1.1" 200 -
+test_A1_to_A6_colors (test_regression.Regression.test_A1_to_A6_colors) ... 127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
 ok
-test_A7_to_A10_collatz (test_review_regression.ReviewRegression.test_A7_to_A10_collatz) ... 127.0.0.1 - - [02/Dec/2026 07:21:22] "POST /api/command HTTP/1.1" 200 -
+test_A7_to_A10_collatz (test_regression.Regression.test_A7_to_A10_collatz) ... 127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
 ok
-test_boundaries (test_review_regression.ReviewRegression.test_boundaries) ... 127.0.0.1 - - [02/Dec/2026 07:21:22] "POST /api/command HTTP/1.1" 200 -
+test_boundaries (test_regression.Regression.test_boundaries) ... 127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 400 -
+127.0.0.1 - - [05/Dec/2026 10:22:44] "POST /api/command HTTP/1.1" 200 -
 ok
-test_ui_contains_review_fixes (test_review_regression.ReviewRegression.test_ui_contains_review_fixes) ... ok
+test_ui_static_guards (test_regression.Regression.test_ui_static_guards) ... ok
 
 ----------------------------------------------------------------------
-Ran 27 tests in 0.209s
+Ran 27 tests in 0.127s
 
 OK
 mkdir -p build
 cc -std=c11 -Wall -Wextra -Werror -fsanitize=address,undefined tests/test_math.c -o build/test_math
 ./build/test_math
 PASS: shared kernel arithmetic, exact 15 sequence, zero and overflow guards
-
-## python tests with cp1252 stdout (Windows-like)
-Ran 27 tests in 0.184s
-
-OK
-
-## make test-ui
+node tests/ui_smoke.cjs
 PASS: rendering, mode-specific controls, non-mutating presets, graph selection, poll concurrency, error history and 403 reload guidance and live-mode Collatz presets
-
-## make test-browser (headless Chromium)
-PASS: Part II hides Part I controls; 1 crossing pairs (<=20) at 112 nodes; internal scroll; no h-scroll at 700px; graph centered at 1920px (side margins 332/347 px); 403 shows reload hint

@@ -63,8 +63,7 @@ sudo insmod src/kernel/collatz.ko start=27
 | src/kernel/ | colors.c, collatz.c, shared arithmetic, Kbuild |
 | src/ui/ | stdlib Python server, backend, HTML/SVG interactive UI |
 | tests/ | model, HTTP, arithmetic, real kernel acceptance tests |
-| docs/ | report/manual, review template, screenshots|
-| tools/build_docs.py | PDF-ийг эх Markdown-оос дахин гаргах |
+| docs/ | report, manual, poster, screenshots |
 
 ## Баг
 
@@ -79,11 +78,9 @@ sudo insmod src/kernel/collatz.ko start=27
 ## Эх сурвалж
 
 - Silberschatz, Galvin, Gagne. *Operating System Concepts*, 10th ed., 2018. Chapter 3, Programming Project 4, printed P-19–P-22.
-- F.CSM302: BD1 Guide, Topic and Peer Review Allocation, Peer Review Guide (өгсөн PDF).
+- F.CSM302: BD1 Guide (өгсөн PDF).
 
 Ашигласан хэрэгсэл: ChatGPT, Claude (код, тест, баримтжуулалтад тусалсан). Бүх үр дүнг баг өөрөө ажиллуулж шалгасан.
-
-Шүүмжлэх баг: **IV-2-7 — Fork-Join Sorting Application**.
 
 
 ## Жишээгээр турших ба орчин оношлох
@@ -97,9 +94,11 @@ make run          # make demo-той ижил
 
 Вэбийн товчнууд RGB эсвэл Коллатцын эхлэх утгыг бэлдэнэ. Дараа нь үйлдлийн товчийг дарна. Граф дээр өнгийн элементийг сонгоход RGB болон устгах дугаар бөглөгдөнө.
 
-## Бие даалт 2: шүүмжийн дагуу сайжруулалт
+## Эцсийн хувилбарын сайжруулалт
 
-Peer review-ийн (4-2-11 → II-4-4) 5 шүүмжийг [Final Report](docs/II-4-4_Final_Report.pdf)-д хариулсан. Гол засвар: Part II дээр Part I удирдлага нуусан, 403 үед «Ctrl+R» санамж нэмсэн, граф цэвэр болж дэлгэцийн өргөнд зохицсон, screenshot-ыг шинээр авсан, Ubuntu дээр олдсон Collatz товчний алдааг зассан.
+[Эцсийн тайлан](docs/II-4-4_Final_Report.pdf) · [Гарын авлага](docs/II_4_4_Manual.pdf)
+
+Part II дээр Part I удирдлагыг нуусан, 403 үед «Ctrl+R» заавар нэмсэн, графыг цэгцэлж дэлгэцийн өргөнд зохицуулсан, live горимын Collatz заавар болон Windows дээрх UTF-8-ийг зассан.
 
 | Part I: add + search | Part II: Collatz 27 (112 node) |
 |---|---|
@@ -108,7 +107,7 @@ Peer review-ийн (4-2-11 → II-4-4) 5 шүүмжийг [Final Report](docs/II
 Шинэ тест (`make test` = 27 Python + C; `make test-ui`; `make test-browser`):
 
 ```bash
-make test           # tests/test_review_regression.py орно
+make test           # tests/test_regression.py орно
 make test-ui
 CHROME_PATH=/usr/bin/chromium make test-browser   # npm i playwright-core шаардана
 make evidence       # Ubuntu VM: бодит kernel нотолгоо -> docs/evidence/live/

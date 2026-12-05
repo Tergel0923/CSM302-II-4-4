@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run on the Ubuntu VM (repo root). Collects the live-kernel evidence the peer review asked for into docs/evidence/live/.
+# Run on the Ubuntu VM (repo root). Collects the live-kernel evidence into docs/evidence/live/.
 # Usage: bash tools/collect_kernel_evidence.sh
 set -u
 OUT=docs/evidence/live; mkdir -p "$OUT"
