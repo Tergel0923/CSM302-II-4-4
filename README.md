@@ -1,6 +1,6 @@
 # Kernel data structure — II-4-4
 
-**F.CSM302 · Бие даалт 2 (Final release `v2.0-final`)**
+**F.CSM302 · Бие даалт 2 (Final release `v2.1-final`)**
 
 Бодит Linux kernel-ийн circular doubly linked list болон түүнийг `/proc`-оор уншдаг interactive graph.
 
