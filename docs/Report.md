@@ -204,7 +204,7 @@ Kernel acceptance нь edge бүрийн next.prev болон prev.next invarian
 
 ### 8.2 Kernel compilation
 
-Хоёр module Ubuntu 6.8.0-138-generic headers, GCC 13.3.0 дээр W=1 тохиргоотой compile/link амжилттай. Raw log: [kernel-build.txt](evidence/kernel-build.txt). Compiler package revision зөрүүний warning болон vmlinux байхгүйгээс BTF skip гарсан; source warning гараагүй. Host kernel 6.18.57 тул энэ .ko-г load хийгээгүй.
+Хоёр module Ubuntu 24.04, kernel 7.0.0-44-generic дээр compile/link хийгдэж, ачаалагдсан. Raw log: [make-kernel.txt](evidence/live/make-kernel.txt). Compiler package revision зөрүүний warning болон vmlinux байхгүйгээс BTF skip гарсан; source warning гараагүй.
 ### 8.3 Screenshot-ийн шаардлага
 
 Энд бодит kernel runtime screenshot зохиож оруулаагүй. Эцсийн submission-д colors initial state, search highlight, empty list, Collatz 15 болон dmesg load/unload screenshot-ийг нэмэх шаардлагатай. Зураг бүр дээр mode, оролт, хүлээгдсэн/бодит үр дүн, огноо, kernel version-ийг тэмдэглэнэ.

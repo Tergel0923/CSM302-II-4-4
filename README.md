@@ -113,4 +113,4 @@ CHROME_PATH=/usr/bin/chromium make test-browser   # npm i playwright-core шаа
 make evidence       # Ubuntu VM: бодит kernel нотолгоо -> docs/evidence/live/
 ```
 
-Screenshot-ууд бүгд practice горимынх (UI-ийн толгойн badge-д харагдана). Бодит kernel нотолгоо (Ubuntu VM) тусад нь `docs/evidence/live/`-д орно.
+**Бодит kernel туршилт:** Ubuntu 24.04, kernel 7.0.0-44-generic дээр `colors.ko`, `collatz.ko`-г `insmod`/`rmmod`-оор ачаалж, dmesg, `/proc`, `tests/kernel_acceptance.py` (10/10 PASS) шалгасан. Log-ууд: [`docs/evidence/live/`](docs/evidence/live/), screenshot: `docs/screenshots/live-*.png`. `final-*` screenshot-ууд practice горимынх.
