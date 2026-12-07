@@ -1,0 +1,1 @@
+{"kind":"colors","found":5,"head":{"next":1,"prev":5},"nodes":[{"id":1,"r":138,"g":226,"b":43,"next":2,"prev":0},{"id":2,"r":255,"g":0,"b":0,"next":3,"prev":1},{"id":3,"r":0,"g":255,"b":0,"next":4,"prev":2},{"id":4,"r":0,"g":0,"b":255,"next":5,"prev":3},{"id":5,"r":10,"g":20,"b":30,"next":0,"prev":4}]}

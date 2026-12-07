@@ -1,0 +1,2 @@
+ls: cannot access '/proc/kds_colors': No such file or directory
+ls: cannot access '/proc/kds_collatz': No such file or directory

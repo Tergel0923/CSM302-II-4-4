@@ -1,0 +1,28 @@
+make[1]: Entering directory '/home/bulgantamir/CSM302-II-4-4'
+make -C src/kernel
+make[2]: Entering directory '/home/bulgantamir/CSM302-II-4-4/src/kernel'
+make -C /lib/modules/7.0.0-44-generic/build M=/home/bulgantamir/CSM302-II-4-4/src/kernel modules
+make[3]: Entering directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[4]: Entering directory '/home/bulgantamir/CSM302-II-4-4/src/kernel'
+warning: the compiler differs from the one used to build the kernel
+  The kernel was built by: x86_64-linux-gnu-gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+  You are using:           gcc-13 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+warning: pahole version differs from the one used to build the kernel
+  The kernel was built with: 125
+  You are using:             0
+  CC [M]  colors.o
+  CC [M]  collatz.o
+  MODPOST Module.symvers
+  CC [M]  colors.mod.o
+  CC [M]  .module-common.o
+  LD [M]  colors.ko
+  BTF [M] colors.ko
+Skipping BTF generation for colors.ko due to unavailability of vmlinux
+  CC [M]  collatz.mod.o
+  LD [M]  collatz.ko
+  BTF [M] collatz.ko
+Skipping BTF generation for collatz.ko due to unavailability of vmlinux
+make[4]: Leaving directory '/home/bulgantamir/CSM302-II-4-4/src/kernel'
+make[3]: Leaving directory '/usr/src/linux-headers-7.0.0-44-generic'
+make[2]: Leaving directory '/home/bulgantamir/CSM302-II-4-4/src/kernel'
+make[1]: Leaving directory '/home/bulgantamir/CSM302-II-4-4'

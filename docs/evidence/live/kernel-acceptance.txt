@@ -1,0 +1,238 @@
+$ uname -a 
+ Linux bulgantamir-Inspiron-7472 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+  exit= 0
+$ gcc --version 
+ gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Copyright (C) 2023 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+  exit= 0
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/colors.ko 
+   exit= 0
+PASS initial four
+PASS add/search/delete
+PASS invalid commands preserve state
+PASS empty and boundary deletion
+PASS capacity
+$ rmmod colors 
+   exit= 0
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=1 
+   exit= 0
+$ rmmod collatz 
+   exit= 0
+PASS Collatz 1
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=15 
+   exit= 0
+$ rmmod collatz 
+   exit= 0
+PASS Collatz 15
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=25 
+   exit= 0
+$ rmmod collatz 
+   exit= 0
+PASS Collatz 25
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=27 
+   exit= 0
+$ rmmod collatz 
+   exit= 0
+PASS Collatz 27
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=0 
+  insmod: ERROR: could not insert module /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko: Invalid parameters
+ exit= 1
+$ insmod /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko start=18446744073709551615 
+  insmod: ERROR: could not insert module /home/bulgantamir/CSM302-II-4-4/src/kernel/collatz.ko: Numerical result out of range
+ exit= 1
+PASS invalid Collatz rollback
+$ dmesg --ctime 
+ [Mon Dec  7 10:20:01 2026] kds_colors: id=1 RGB=(138,226,43)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=2 RGB=(255,0,0)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=3 RGB=(0,255,0)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=4 RGB=(0,0,255)
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=1 value=15
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=2 value=46
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=3 value=23
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=4 value=70
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=5 value=35
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=6 value=106
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=7 value=53
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=8 value=160
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=9 value=80
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=10 value=40
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=11 value=20
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=12 value=10
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=13 value=5
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=14 value=16
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=15 value=8
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=16 value=4
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=17 value=2
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=18 value=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: removed 18 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_colors: removed 5 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_colors: id=1 RGB=(138,226,43)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=2 RGB=(255,0,0)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=3 RGB=(0,255,0)
+[Mon Dec  7 10:20:01 2026] kds_colors: id=4 RGB=(0,0,255)
+[Mon Dec  7 10:20:01 2026] kds_colors: removed 4 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=1 value=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: removed 1 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=1 value=15
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=2 value=46
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=3 value=23
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=4 value=70
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=5 value=35
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=6 value=106
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=7 value=53
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=8 value=160
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=9 value=80
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=10 value=40
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=11 value=20
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=12 value=10
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=13 value=5
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=14 value=16
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=15 value=8
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=16 value=4
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=17 value=2
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=18 value=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: removed 18 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=1 value=25
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=2 value=76
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=3 value=38
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=4 value=19
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=5 value=58
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=6 value=29
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=7 value=88
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=8 value=44
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=9 value=22
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=10 value=11
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=11 value=34
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=12 value=17
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=13 value=52
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=14 value=26
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=15 value=13
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=16 value=40
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=17 value=20
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=18 value=10
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=19 value=5
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=20 value=16
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=21 value=8
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=22 value=4
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=23 value=2
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=24 value=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: removed 24 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=1 value=27
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=2 value=82
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=3 value=41
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=4 value=124
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=5 value=62
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=6 value=31
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=7 value=94
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=8 value=47
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=9 value=142
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=10 value=71
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=11 value=214
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=12 value=107
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=13 value=322
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=14 value=161
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=15 value=484
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=16 value=242
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=17 value=121
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=18 value=364
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=19 value=182
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=20 value=91
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=21 value=274
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=22 value=137
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=23 value=412
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=24 value=206
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=25 value=103
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=26 value=310
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=27 value=155
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=28 value=466
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=29 value=233
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=30 value=700
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=31 value=350
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=32 value=175
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=33 value=526
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=34 value=263
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=35 value=790
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=36 value=395
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=37 value=1186
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=38 value=593
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=39 value=1780
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=40 value=890
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=41 value=445
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=42 value=1336
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=43 value=668
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=44 value=334
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=45 value=167
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=46 value=502
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=47 value=251
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=48 value=754
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=49 value=377
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=50 value=1132
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=51 value=566
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=52 value=283
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=53 value=850
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=54 value=425
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=55 value=1276
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=56 value=638
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=57 value=319
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=58 value=958
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=59 value=479
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=60 value=1438
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=61 value=719
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=62 value=2158
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=63 value=1079
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=64 value=3238
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=65 value=1619
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=66 value=4858
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=67 value=2429
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=68 value=7288
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=69 value=3644
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=70 value=1822
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=71 value=911
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=72 value=2734
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=73 value=1367
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=74 value=4102
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=75 value=2051
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=76 value=6154
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=77 value=3077
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=78 value=9232
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=79 value=4616
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=80 value=2308
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=81 value=1154
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=82 value=577
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=83 value=1732
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=84 value=866
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=85 value=433
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=86 value=1300
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=87 value=650
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=88 value=325
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=89 value=976
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=90 value=488
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=91 value=244
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=92 value=122
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=93 value=61
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=94 value=184
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=95 value=92
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=96 value=46
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=97 value=23
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=98 value=70
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=99 value=35
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=100 value=106
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=101 value=53
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=102 value=160
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=103 value=80
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=104 value=40
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=105 value=20
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=106 value=10
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=107 value=5
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=108 value=16
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=109 value=8
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=110 value=4
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=111 value=2
+[Mon Dec  7 10:20:01 2026] kds_collatz: node=112 value=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: removed 112 nodes; list empty=1
+[Mon Dec  7 10:20:01 2026] kds_collatz: generation failed (-34), allocation rolled back
+  exit= 0
+ALL KERNEL ACCEPTANCE CHECKS PASSED

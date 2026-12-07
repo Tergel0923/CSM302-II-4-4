@@ -1,0 +1,5 @@
+--- /proc/kds_colors
+{"kind":"colors","found":0,"head":{"next":1,"prev":4},"nodes":[{"id":1,"r":138,"g":226,"b":43,"next":2,"prev":0},{"id":2,"r":255,"g":0,"b":0,"next":3,"prev":1},{"id":3,"r":0,"g":255,"b":0,"next":4,"prev":2},{"id":4,"r":0,"g":0,"b":255,"next":0,"prev":3}]}
+
+--- /proc/kds_collatz
+{"kind":"collatz","start":"15","head":{"next":1,"prev":18},"nodes":[{"id":1,"value":"15","next":2,"prev":0},{"id":2,"value":"46","next":3,"prev":1},{"id":3,"value":"23","next":4,"prev":2},{"id":4,"value":"70","next":5,"prev":3},{"id":5,"value":"35","next":6,"prev":4},{"id":6,"value":"106","next":7,"prev":5},{"id":7,"value":"53","next":8,"prev":6},{"id":8,"value":"160","next":9,"prev":7},{"id":9,"value":"80","next":10,"prev":8},{"id":10,"value":"40","next":11,"prev":9},{"id":11,"value":"20","next":12,"prev":10},{"id":12,"value":"10","next":13,"prev":11},{"id":13,"value":"5","next":14,"prev":12},{"id":14,"value":"16","next":15,"prev":13},{"id":15,"value":"8","next":16,"prev":14},{"id":16,"value":"4","next":17,"prev":15},{"id":17,"value":"2","next":18,"prev":16},{"id":18,"value":"1","next":0,"prev":17}]}

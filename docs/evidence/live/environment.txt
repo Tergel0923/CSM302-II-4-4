@@ -1,0 +1,5 @@
+2026-12-07T10:19:55+08:00
+Linux bulgantamir-Inspiron-7472 7.0.0-44-generic #44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0
+Python 3.12.3
+/lib/modules/7.0.0-44-generic/build
