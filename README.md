@@ -13,7 +13,8 @@
 
 ## Quick start: ажиллуулах (Windows, Linux, macOS)
 
-Python 3.10+ суулгана. Сан нэмж суулгахгүй. \n
+Python 3.10+ суулгана. Сан нэмж суулгахгүй.  
+
 Linux, macOS:
 ```bash
 git clone https://github.com/Tergel0923/CSM302-II-4-4.git
